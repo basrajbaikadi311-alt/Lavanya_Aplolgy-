@@ -617,14 +617,6 @@ button:hover {
     animation: confettiFall var(--fall-time) cubic-bezier(.24, .65, .42, .99) forwards;
 }
 
-.background-music {
-    position: fixed;
-    width: 1px;
-    height: 1px;
-    opacity: 0;
-    pointer-events: none;
-}
-
 @keyframes confettiFall {
     to {
         transform: translate3d(var(--drift), 110vh, 0) rotate(760deg);
@@ -665,10 +657,6 @@ button:hover {
 </head>
 
 <body>
-
-<video id="ribbonMusic" class="background-music" preload="auto" loop playsinline aria-hidden="true">
-    <source src="Kaafi hai na.mp4" type="video/mp4">
-</video>
 
 <div class="welcome-ceremony" id="welcomeCeremony" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
     <div class="welcome-stage">
@@ -910,8 +898,6 @@ button:hover {
 
 const welcomeCeremony = document.getElementById("welcomeCeremony");
 const cutRibbonButton = document.getElementById("cutRibbonButton");
-const ribbonMusic = document.getElementById("ribbonMusic");
-let ribbonMusicStarted = false;
 
 const memoryPhotos = Array.from(document.querySelectorAll(".gallery-track img"));
 let currentMemoryIndex = 0;
@@ -936,12 +922,6 @@ function openWelcomeCeremony() {
 
     welcomeCeremony.classList.add("is-opening");
     cutRibbonButton.disabled = true;
-
-    if (!ribbonMusicStarted) {
-        ribbonMusicStarted = true;
-        ribbonMusic.volume = 0.75;
-        ribbonMusic.play();
-    }
 
     const colors = ["#f8d578", "#fff4df", "#e92761", "#f7a7bc", "#ffffff"];
     for (let i = 0; i < 90; i++) {

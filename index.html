@@ -1,0 +1,1125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Lavanya ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg,#ffe0eb,#fff0f5,#ffd1dc);
+    color: #a01650;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.page {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    padding: 35px 20px;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    position: relative;
+    animation: fade 0.8s ease;
+}
+
+.page.active {
+    display: flex;
+}
+
+@keyframes fade {
+    from {opacity: 0; transform: translateY(15px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+h1 {
+    font-size: clamp(28px,6vw,48px);
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: clamp(23px,5vw,35px);
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 19px;
+    line-height: 1.8;
+    max-width: 650px;
+}
+
+button {
+    background: #e91e63;
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    font-size: 17px;
+    border-radius: 30px;
+    cursor: pointer;
+    margin-top: 25px;
+    box-shadow: 0 5px 15px #e91e6350;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ad1457;
+    transform: scale(1.07);
+}
+
+.small {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+/* PAGE 1 */
+
+#page1 {
+    justify-content: flex-start;
+    padding-top: 35px;
+    isolation: isolate;
+}
+
+#page1::before {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    content: "";
+    background:
+        linear-gradient(rgba(255, 240, 245, .38), rgba(255, 224, 235, .38)),
+        url("images/page1-photo.png") center / cover no-repeat;
+    pointer-events: none;
+}
+
+#page1 > * {
+    position: relative;
+    z-index: 1;
+}
+
+.sorry-balloon-grid {
+    width: 100%;
+    max-width: 1050px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(138px, 1fr));
+    gap: 0 8px;
+    margin: 10px auto 18px;
+}
+
+.sorry-balloon {
+    position: relative;
+    height: 155px;
+    min-width: 0;
+    opacity: 0;
+    transform: translateY(38px) scale(.72);
+}
+
+#page1.balloons-entering .sorry-balloon {
+    animation-name: balloonArrive, balloonBob;
+    animation-duration: .68s, 3.4s;
+    animation-timing-function: cubic-bezier(.2, .8, .2, 1), ease-in-out;
+    animation-delay: var(--arrival-delay), calc(var(--arrival-delay) + .68s);
+    animation-iteration-count: 1, infinite;
+    animation-fill-mode: both, none;
+}
+
+.sorry-balloon svg {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 145px;
+    height: 138px;
+    overflow: visible;
+    transform: translateX(-50%);
+    filter: drop-shadow(0 5px 5px rgba(128, 0, 32, .2));
+}
+
+.sorry-balloon svg .balloon-fill {
+    fill: var(--balloon-color, #d70b38);
+}
+
+.sorry-balloon svg .balloon-shine {
+    fill: #fff;
+    opacity: .22;
+}
+
+.sorry-balloon:nth-child(4n + 1) { --balloon-color: #d20b35; }
+.sorry-balloon:nth-child(4n + 2) { --balloon-color: #e72a4f; }
+.sorry-balloon:nth-child(4n + 3) { --balloon-color: #b70d37; }
+.sorry-balloon:nth-child(4n) { --balloon-color: #cf174d; }
+
+.balloon-label {
+    position: absolute;
+    z-index: 1;
+    top: 48px;
+    left: 50%;
+    display: flex;
+    width: min(116px, 88%);
+    min-height: 48px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transform: translateX(-50%);
+    color: #fff8f1;
+    text-align: center;
+    text-shadow: 0 1px 2px rgba(88, 0, 24, .45);
+}
+
+.balloon-translation {
+    font-size: clamp(11px, 1.15vw, 14px);
+    font-weight: bold;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.balloon-language {
+    margin-top: 3px;
+    font: 10px/1.2 Arial, sans-serif;
+    opacity: .94;
+}
+
+.balloon-string {
+    position: absolute;
+    top: 126px;
+    left: 50%;
+    width: 1px;
+    height: 27px;
+    background: #b66a78;
+}
+
+.balloon-string::after {
+    position: absolute;
+    bottom: -3px;
+    left: -3px;
+    width: 6px;
+    height: 6px;
+    content: "";
+    border-bottom: 1px solid #b66a78;
+    border-radius: 50%;
+}
+
+@keyframes balloonBob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+}
+
+@keyframes balloonArrive {
+    from {
+        opacity: 0;
+        transform: translateY(38px) scale(.72);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media(max-width:600px) {
+    .sorry-balloon-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 380px;
+        gap: 0;
+    }
+
+    .sorry-balloon svg {
+        width: min(145px, 100%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sorry-balloon {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* HEARTS */
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    font-size: 22px;
+    animation: float 7s linear forwards;
+    pointer-events: none;
+    z-index: 10;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* MESSAGE PAGES */
+
+.message-card {
+    background: #ffffffb8;
+    padding: 35px 25px;
+    max-width: 650px;
+    width: 100%;
+    border-radius: 25px;
+    box-shadow: 0 10px 35px #ad145720;
+}
+
+.emoji {
+    font-size: 65px;
+    margin-bottom: 20px;
+}
+
+/* PROGRESS PAGE */
+
+.progress-box {
+    width: 90%;
+    max-width: 500px;
+    height: 18px;
+    background: #f8c5d6;
+    border-radius: 30px;
+    margin-top: 30px;
+    overflow: hidden;
+}
+
+.progress {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg,#e91e63,#ff80ab);
+    border-radius: 30px;
+    transition: width 4s linear;
+}
+
+/* PHOTO GALLERY */
+
+.gallery-window {
+    position: relative;
+    width: 100%;
+    max-width: 1100px;
+    height: clamp(280px, 48vh, 430px);
+    margin: 30px 0;
+}
+
+.gallery-track {
+    position: relative;
+    display: grid;
+    width: 100%;
+    height: 100%;
+    place-items: center;
+}
+
+.gallery-track img {
+    position: absolute;
+    inset: 0;
+    width: auto;
+    height: auto;
+    max-width: 90%;
+    max-height: 100%;
+    margin: auto;
+    object-fit: contain;
+    border-radius: 20px;
+    border: 6px solid white;
+    box-shadow: 0 5px 20px #9e174d30;
+    opacity: 0;
+    transform: translateX(42px) scale(.98);
+    transition: opacity .7s ease, transform .7s ease;
+    pointer-events: none;
+}
+
+.gallery-track img.is-visible {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+}
+
+.gallery-track img.is-exiting {
+    opacity: 0;
+    transform: translateX(-42px) scale(.98);
+}
+
+.final-card {
+    max-width: 650px;
+    background: #ffffffc9;
+    padding: 35px 25px;
+    border-radius: 25px;
+    line-height: 2;
+    box-shadow: 0 10px 30px #ad145720;
+}
+
+.signature {
+    margin-top: 25px;
+    font-size: 21px;
+    font-style: italic;
+}
+
+/* RIBBON-CUTTING WELCOME */
+
+.welcome-ceremony {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    overflow: hidden;
+    background: #210710;
+    isolation: isolate;
+    transition: visibility 1.4s;
+}
+
+.welcome-ceremony.is-open {
+    visibility: hidden;
+}
+
+.welcome-stage {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background:
+        radial-gradient(ellipse at 50% 42%, rgba(255, 246, 221, .98) 0%, rgba(255, 231, 231, .9) 34%, transparent 69%),
+        linear-gradient(145deg, #f8d5dc, #fff4e5 52%, #eac7cf);
+}
+
+.welcome-card {
+    width: min(520px, 84vw);
+    padding: 46px 28px 54px;
+    text-align: center;
+    color: #65132e;
+    background: rgba(255, 250, 239, .94);
+    border: 1px solid #d5b36c;
+    outline: 1px solid rgba(213, 179, 108, .6);
+    outline-offset: 7px;
+    box-shadow: 0 22px 65px rgba(73, 16, 36, .22);
+}
+
+.welcome-eyebrow {
+    margin-bottom: 12px;
+    color: #a97931;
+    font: 600 11px/1.4 Arial, sans-serif;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+}
+
+.welcome-card h1 {
+    margin: 0 0 12px;
+    font-size: clamp(36px, 8vw, 62px);
+    font-weight: normal;
+    letter-spacing: -.035em;
+}
+
+.welcome-card p:last-child {
+    margin: 0 auto;
+    color: #8d5363;
+    font-size: clamp(15px, 3.5vw, 19px);
+}
+
+.velvet-curtain {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    bottom: 0;
+    width: 52%;
+    background:
+        repeating-linear-gradient(90deg, transparent 0 21px, rgba(39, 0, 14, .2) 32px 50px, rgba(255, 151, 174, .08) 67px 78px),
+        linear-gradient(90deg, #690b2c, #aa1743 43%, #d22654 72%, #7a0b30);
+    box-shadow: inset 0 -35px 50px rgba(35, 0, 14, .38);
+    transition: transform 1.45s cubic-bezier(.76, 0, .22, 1);
+}
+
+.velvet-curtain::after {
+    position: absolute;
+    right: 0;
+    bottom: -27px;
+    left: 0;
+    height: 75px;
+    content: "";
+    background: radial-gradient(ellipse at 50% 0, #780c31 0 51%, transparent 53%) 0 0 / 105px 75px repeat-x;
+}
+
+.velvet-curtain-left {
+    left: 0;
+}
+
+.velvet-curtain-right {
+    right: 0;
+    transform: scaleX(-1);
+}
+
+.curtain-valance {
+    position: absolute;
+    z-index: 4;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    border-bottom: 5px solid #d5b36c;
+    background:
+        radial-gradient(ellipse at 50% 0, transparent 49%, #7d1033 50% 60%, transparent 61%) 0 0 / 150px 100px repeat-x,
+        linear-gradient(180deg, #850e36 0%, #c51c4d 62%, #760b2e 100%);
+    box-shadow: 0 10px 24px rgba(46, 0, 18, .38);
+    transition: transform 1.1s cubic-bezier(.76, 0, .22, 1);
+}
+
+.ceremony-ribbon {
+    position: absolute;
+    z-index: 5;
+    top: 52%;
+    left: 0;
+    width: 100%;
+    height: 28px;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.ribbon-half {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    border-top: 1px solid #ffb1c6;
+    border-bottom: 2px solid #770a2e;
+    background: linear-gradient(180deg, #ff799b 0%, #d91c53 42%, #a70f3d 100%);
+    box-shadow: 0 5px 13px rgba(40, 0, 14, .45);
+    transition: transform .68s cubic-bezier(.2, .8, .2, 1), opacity .55s;
+}
+
+.ribbon-half-left {
+    left: 0;
+}
+
+.ribbon-half-right {
+    right: 0;
+}
+
+.cut-ribbon-control {
+    position: absolute;
+    z-index: 7;
+    top: 52%;
+    left: 50%;
+    display: grid;
+    width: 112px;
+    height: 112px;
+    padding: 0;
+    place-items: center;
+    transform: translate(-50%, -50%);
+    border: 1px solid #e6ca8b;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 25%, #fff8df, #d5b36c 72%, #a77a31);
+    box-shadow: 0 8px 26px rgba(36, 0, 14, .45), inset 0 0 0 5px rgba(255, 255, 255, .3);
+    color: #74213a;
+    cursor: pointer;
+    transition: transform .25s, box-shadow .25s;
+}
+
+.cut-ribbon-control:hover {
+    transform: translate(-50%, -50%) scale(1.06);
+    background: radial-gradient(circle at 35% 25%, #fff8df, #dfbd70 72%, #a77a31);
+    box-shadow: 0 11px 32px rgba(36, 0, 14, .55), inset 0 0 0 5px rgba(255, 255, 255, .35);
+}
+
+.cut-ribbon-control:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 5px;
+}
+
+.scissors-icon {
+    width: 58px;
+    height: 58px;
+    overflow: visible;
+    filter: drop-shadow(0 2px 1px rgba(64, 13, 30, .2));
+}
+
+.scissors-icon circle,
+.scissors-icon path {
+    fill: none;
+    stroke: #76203a;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 3.2;
+}
+
+.scissors-icon .blade {
+    stroke: #fff8e9;
+    stroke-width: 2.4;
+}
+
+.cut-instruction {
+    position: absolute;
+    z-index: 6;
+    top: calc(52% + 82px);
+    left: 50%;
+    width: max-content;
+    max-width: 90vw;
+    transform: translateX(-50%);
+    color: #fff5e8;
+    font: 600 12px/1.5 Arial, sans-serif;
+    letter-spacing: .19em;
+    text-align: center;
+    text-transform: uppercase;
+    text-shadow: 0 2px 8px rgba(29, 0, 11, .65);
+}
+
+.welcome-ceremony.is-opening .velvet-curtain-left,
+.welcome-ceremony.is-open .velvet-curtain-left {
+    transform: translateX(-98%);
+}
+
+.welcome-ceremony.is-opening .velvet-curtain-right,
+.welcome-ceremony.is-open .velvet-curtain-right {
+    transform: scaleX(-1) translateX(-98%);
+}
+
+.welcome-ceremony.is-opening .curtain-valance,
+.welcome-ceremony.is-open .curtain-valance {
+    transform: translateY(-110%);
+}
+
+.welcome-ceremony.is-opening .ribbon-half-left,
+.welcome-ceremony.is-open .ribbon-half-left {
+    transform: translate(-105%, -45px) rotate(-13deg);
+    opacity: 0;
+}
+
+.welcome-ceremony.is-opening .ribbon-half-right,
+.welcome-ceremony.is-open .ribbon-half-right {
+    transform: translate(105%, 45px) rotate(13deg);
+    opacity: 0;
+}
+
+.welcome-ceremony.is-opening .cut-ribbon-control,
+.welcome-ceremony.is-open .cut-ribbon-control {
+    animation: scissorsCut .55s ease-in forwards;
+}
+
+.welcome-ceremony.is-opening .cut-instruction,
+.welcome-ceremony.is-open .cut-instruction {
+    opacity: 0;
+    transition: opacity .2s;
+}
+
+@keyframes scissorsCut {
+    30% { transform: translate(-50%, -50%) rotate(-22deg) scale(1.1); }
+    100% { transform: translate(160%, -160%) rotate(25deg) scale(.8); opacity: 0; }
+}
+
+.ceremony-confetti {
+    position: fixed;
+    z-index: 1100;
+    top: -14px;
+    width: 9px;
+    height: 15px;
+    pointer-events: none;
+    animation: confettiFall var(--fall-time) cubic-bezier(.24, .65, .42, .99) forwards;
+}
+
+.background-music {
+    position: fixed;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+@keyframes confettiFall {
+    to {
+        transform: translate3d(var(--drift), 110vh, 0) rotate(760deg);
+        opacity: .15;
+    }
+}
+
+@media (max-width: 600px) {
+    .welcome-card {
+        padding: 38px 20px 46px;
+    }
+
+    .curtain-valance {
+        height: 75px;
+    }
+
+    .cut-ribbon-control {
+        width: 94px;
+        height: 94px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .velvet-curtain,
+    .curtain-valance,
+    .ribbon-half,
+    .welcome-ceremony,
+    .cut-ribbon-control {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+
+    .ceremony-confetti {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<video id="ribbonMusic" class="background-music" preload="auto" loop playsinline aria-hidden="true">
+    <source src="Kaafi hai na.mp4" type="video/mp4">
+</video>
+
+<div class="welcome-ceremony" id="welcomeCeremony" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <div class="welcome-stage">
+        <div class="welcome-card">
+            <p class="welcome-eyebrow">A special presentation</p>
+            <h1 id="welcomeTitle">For Lavanya</h1>
+            <p>A heartfelt message, made just for you.</p>
+        </div>
+    </div>
+    <div class="ceremony-ribbon" aria-hidden="true">
+        <span class="ribbon-half ribbon-half-left"></span>
+        <span class="ribbon-half ribbon-half-right"></span>
+    </div>
+    <button class="cut-ribbon-control" id="cutRibbonButton" type="button" aria-label="Cut the ribbon and open the page">
+        <svg class="scissors-icon" viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="17" cy="45" r="9"></circle>
+            <circle cx="17" cy="19" r="9"></circle>
+            <path d="M24 24 48 48M24 40 48 16M28 32 52 54"></path>
+            <path class="blade" d="m25 21 27 33M25 43l27-29"></path>
+        </svg>
+    </button>
+    <p class="cut-instruction">Cut the ribbon to begin</p>
+    <div class="velvet-curtain velvet-curtain-left" aria-hidden="true"></div>
+    <div class="velvet-curtain velvet-curtain-right" aria-hidden="true"></div>
+    <div class="curtain-valance" aria-hidden="true"></div>
+</div>
+
+<!-- PAGE 1: SORRY IN HEART BALLOONS -->
+
+<section class="page active" id="page1">
+
+    <div class="sorry-balloon-grid" id="languages" role="list" aria-label="I'm sorry in Indian and other languages"></div>
+
+    <h2>I'm really sorry, Lavanya 🥺</h2>
+
+    <button onclick="goToPage(2)">
+        A Little Something For You 💌
+    </button>
+
+</section>
+
+
+<!-- PAGE 2 -->
+
+<section class="page" id="page2">
+
+    <div class="message-card">
+        <div class="emoji">💗</div>
+
+        <h1>Lavanya...</h1>
+
+        <h2>My Dear Cutest ❤️</h2>
+
+        <p>
+            I want to say you something.
+            Something that comes straight from my heart.
+        </p>
+
+        <button onclick="goToPage(3)">Tell Me More 💕</button>
+    </div>
+
+</section>
+
+
+<!-- PAGE 3 -->
+
+<section class="page" id="page3">
+
+    <div class="message-card">
+        <div class="emoji">🥺</div>
+
+        <h1>I Know...</h1>
+
+        <h2>I really hurt you a lot.</h2>
+
+        <p>
+            I know my actions and words may have hurt you.
+            I cannot change what happened, but I can
+            acknowledge my mistakes and learn from them.
+        </p>
+
+        <button onclick="goToPage(4)">Next ❤️</button>
+    </div>
+
+</section>
+
+
+<!-- PAGE 4 -->
+
+<section class="page" id="page4">
+
+    <div class="message-card">
+        <div class="emoji">🌹</div>
+
+        <h1>I'm Truly Sorry</h1>
+
+        <h2>For Everything, Lavanya ❤️</h2>
+
+        <p>
+            I never wanted to be the reason behind
+            your sadness. I am genuinely sorry for
+            hurting you.
+        </p>
+
+        <p>
+            I don't expect you to forgive me immediately.
+            Your feelings and your time matter.
+        </p>
+
+        <button onclick="startProgress()">
+            Forgive Me? ❤️
+        </button>
+
+        <p class="small">
+            It's okay if you need more time. 🥺
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- PAGE 5: PROGRESS -->
+
+<section class="page" id="page5">
+
+    <div class="emoji">💞</div>
+
+    <h1>A Little Hope...</h1>
+
+    <p>
+        Every memory is precious.
+        Let's take a little walk through them. ❤️
+    </p>
+
+    <div class="progress-box">
+        <div class="progress" id="progress"></div>
+    </div>
+
+    <p id="progressText" style="margin-top:20px;">
+        Loading beautiful memories... 0%
+    </p>
+
+</section>
+
+
+<!-- PAGE 6: MEMORIES -->
+
+<section class="page" id="page6">
+
+    <h1>Some Beautiful Memories 📸</h1>
+
+    <p>
+        Some moments deserve to be remembered forever. ❤️
+    </p>
+
+    <div class="gallery-window">
+
+        <div class="gallery-track">
+
+            <img src="images/memory1.png" alt="Memory 1">
+            <img src="images/memory2.png" alt="Memory 2">
+            <img src="images/memory3.png" alt="Memory 3">
+            <img src="images/memory4.png" alt="Memory 4">
+            <img src="images/memory5.png" alt="Memory 5">
+            <img src="images/memory6.png" alt="Memory 6">
+            <img src="images/memory7.png" alt="Memory 7">
+            <img src="images/memory8.png" alt="Memory 8">
+            <img src="images/memory9.png" alt="Memory 9">
+            <img src="images/memory10.png" alt="Memory 10">
+
+        </div>
+
+    </div>
+
+    <h2>Memories that will always be special. 💗</h2>
+
+    <button onclick="goToPage(7)">
+        One Last Message 💌
+    </button>
+
+</section>
+
+
+<!-- PAGE 7: FINAL MESSAGE -->
+
+<section class="page" id="page7">
+
+    <div class="final-card">
+
+        <div class="emoji">❤️</div>
+
+        <h1>Dear Lavanya...</h1>
+
+        <p>
+            I don't know what the future holds for us,
+            but I know that I should have treated your
+            feelings with more care.
+        </p>
+
+        <p>
+            I made this little website with my own effort
+            because there are things I couldn't express
+            properly through words.
+        </p>
+
+        <p>
+            I don't want to force you to come back,
+            forgive me or forget what happened.
+        </p>
+
+        <p>
+            I just hope you smile when you see this.
+            You deserve happiness, always.
+        </p>
+
+        <p>
+            Thank you for the beautiful memories.
+            And once again, I'm truly sorry. 🥺
+        </p>
+
+        <div class="signature">
+            With a sincere apology,<br>
+            Daya ❤️
+        </div>
+
+        <button onclick="goToPage(1)">
+            Read Again 💗
+        </button>
+
+    </div>
+
+</section>
+
+
+<script>
+
+// RIBBON-CUTTING WELCOME
+
+const welcomeCeremony = document.getElementById("welcomeCeremony");
+const cutRibbonButton = document.getElementById("cutRibbonButton");
+const ribbonMusic = document.getElementById("ribbonMusic");
+let ribbonMusicStarted = false;
+
+const memoryPhotos = Array.from(document.querySelectorAll(".gallery-track img"));
+let currentMemoryIndex = 0;
+if (memoryPhotos.length > 0) {
+    memoryPhotos[currentMemoryIndex].classList.add("is-visible");
+    window.setInterval(() => {
+        const previousPhoto = memoryPhotos[currentMemoryIndex];
+        previousPhoto.classList.remove("is-visible");
+        previousPhoto.classList.add("is-exiting");
+
+        currentMemoryIndex = (currentMemoryIndex + 1) % memoryPhotos.length;
+        const nextPhoto = memoryPhotos[currentMemoryIndex];
+        nextPhoto.classList.remove("is-exiting");
+        nextPhoto.classList.add("is-visible");
+
+        window.setTimeout(() => previousPhoto.classList.remove("is-exiting"), 750);
+    }, 2000);
+}
+
+function openWelcomeCeremony() {
+    if (welcomeCeremony.classList.contains("is-opening")) return;
+
+    welcomeCeremony.classList.add("is-opening");
+    cutRibbonButton.disabled = true;
+
+    if (!ribbonMusicStarted) {
+        ribbonMusicStarted = true;
+        ribbonMusic.volume = 0.75;
+        ribbonMusic.play();
+    }
+
+    const colors = ["#f8d578", "#fff4df", "#e92761", "#f7a7bc", "#ffffff"];
+    for (let i = 0; i < 90; i++) {
+        const piece = document.createElement("span");
+        piece.className = "ceremony-confetti";
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.setProperty("--drift", (Math.random() * 240 - 120) + "px");
+        piece.style.setProperty("--fall-time", (2.1 + Math.random() * 2.2) + "s");
+        piece.style.animationDelay = (Math.random() * .55) + "s";
+        document.body.appendChild(piece);
+        piece.addEventListener("animationend", () => piece.remove(), { once: true });
+    }
+
+    window.setTimeout(() => {
+        welcomeCeremony.classList.add("is-open");
+        welcomeCeremony.setAttribute("aria-hidden", "true");
+        window.setTimeout(() => {
+            welcomeCeremony.remove();
+            document.getElementById("page1").classList.add("balloons-entering");
+        }, 1500);
+    }, 1500);
+}
+
+cutRibbonButton.addEventListener("click", openWelcomeCeremony);
+
+// SORRY IN LANGUAGES, WITH AN INDIAN-LANGUAGE FOCUS
+
+const languageList = [
+["Telugu","నన్ను క్షమించు"],
+["Hindi","मुझे माफ़ कर दो"],
+["Marathi","मला माफ कर"],
+["Tamil","என்னை மன்னித்துவிடு"],
+["Kannada","ನನ್ನನ್ನು ಕ್ಷಮಿಸು"],
+["Malayalam","എന്നോട് ക്ഷമിക്കൂ"],
+["Bengali","আমাকে ক্ষমা করো"],
+["Gujarati","મને માફ કર"],
+["Punjabi","ਮੈਨੂੰ ਮਾਫ਼ ਕਰ"],
+["Urdu","مجھے معاف کر دو"],
+["Odia","ମୋତେ କ୍ଷମା କରନ୍ତୁ"],
+["Assamese","মোক ক্ষমা কৰিব"],
+["Konkani","म्हाका माफ कर"],
+["Nepali","मलाई माफ गर"],
+["English","I'm Sorry"]
+];
+
+const languageContainer = document.getElementById("languages");
+
+languageList.forEach(([language, translation], index) => {
+    const balloon = document.createElement("div");
+    balloon.className = "sorry-balloon";
+    balloon.setAttribute("role", "listitem");
+    balloon.setAttribute("aria-label", `${language}: ${translation}`);
+    balloon.style.setProperty("--arrival-delay", `${index * 280}ms`);
+
+    const graphic = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    graphic.setAttribute("viewBox", "0 0 200 190");
+    graphic.setAttribute("aria-hidden", "true");
+
+    const heart = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    heart.setAttribute("class", "balloon-fill");
+    heart.setAttribute("d", "M100 178 C80 159 14 112 14 64 C14 35 34 14 62 14 C80 14 94 24 100 42 C106 24 120 14 138 14 C166 14 186 35 186 64 C186 112 120 159 100 178 Z");
+
+    const shine = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    shine.setAttribute("class", "balloon-shine");
+    shine.setAttribute("d", "M43 40 C49 25 64 22 75 29 C62 31 54 42 51 55 C47 51 44 45 43 40 Z");
+    graphic.append(heart, shine);
+
+    const label = document.createElement("div");
+    label.className = "balloon-label";
+    label.setAttribute("aria-hidden", "true");
+
+    const words = document.createElement("span");
+    words.className = "balloon-translation";
+    words.textContent = translation;
+
+    const languageName = document.createElement("span");
+    languageName.className = "balloon-language";
+    languageName.textContent = language;
+
+    label.append(words, languageName);
+
+    const string = document.createElement("span");
+    string.className = "balloon-string";
+    string.setAttribute("aria-hidden", "true");
+
+    balloon.append(graphic, label, string);
+    languageContainer.appendChild(balloon);
+});
+
+
+// PAGE NAVIGATION
+
+function goToPage(number) {
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById("page" + number).classList.add("active");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+
+// PROGRESS ANIMATION
+
+function startProgress() {
+
+    goToPage(5);
+
+    const bar = document.getElementById("progress");
+    const text = document.getElementById("progressText");
+
+    bar.style.transition = "none";
+    bar.style.width = "0%";
+
+    setTimeout(() => {
+
+        bar.style.transition = "width 4s linear";
+        bar.style.width = "100%";
+
+        let count = 0;
+
+        const timer = setInterval(() => {
+
+            count += 2;
+
+            if (count > 100) count = 100;
+
+            text.innerHTML =
+                "Loading beautiful memories... " + count + "%";
+
+            if (count >= 100) {
+                clearInterval(timer);
+            }
+
+        }, 80);
+
+    }, 100);
+
+    setTimeout(() => {
+        goToPage(6);
+    }, 4500);
+
+}
+
+
+// FLOATING HEARTS
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    const emojis = ["❤️","💕","💗","💖","🌹"];
+
+    heart.innerHTML =
+        emojis[Math.floor(Math.random() * emojis.length)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.animationDuration =
+        (4 + Math.random() * 4) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 8000);
+}
+
+setInterval(createHeart, 600);
+
+</script>
+
+</body>
+</html>
+

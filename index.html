@@ -658,6 +658,10 @@ button:hover {
 
 <body>
 
+<audio id="backgroundMusic" loop preload="auto">
+    <source src="Kaafi%20hai%20na.m4a" type="audio/mp4">
+</audio>
+
 <div class="welcome-ceremony" id="welcomeCeremony" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
     <div class="welcome-stage">
         <div class="welcome-card">
@@ -898,6 +902,7 @@ button:hover {
 
 const welcomeCeremony = document.getElementById("welcomeCeremony");
 const cutRibbonButton = document.getElementById("cutRibbonButton");
+const backgroundMusic = document.getElementById("backgroundMusic");
 
 const memoryPhotos = Array.from(document.querySelectorAll(".gallery-track img"));
 let currentMemoryIndex = 0;
@@ -922,6 +927,9 @@ function openWelcomeCeremony() {
 
     welcomeCeremony.classList.add("is-opening");
     cutRibbonButton.disabled = true;
+    backgroundMusic.play().catch(() => {
+        // Playback may still be blocked until the browser allows media.
+    });
 
     const colors = ["#f8d578", "#fff4df", "#e92761", "#f7a7bc", "#ffffff"];
     for (let i = 0; i < 90; i++) {
